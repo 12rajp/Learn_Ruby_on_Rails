@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title><%= content_for(:title) || "Student App" %></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Rails security meta tags -->
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+
+  <!-- Stylesheets -->
+  <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+</head>
+<body>
+  <!-- Flash messages for notices and alerts -->
+  <% if notice %>
+    <p style="color: green;"><%= notice %></p>
+  <% end %>
+  
+  <% if alert %>
+    <p style="color: red;"><%= alert %></p>
+  <% end %>
+
+  <!-- Login / Logout navigation -->
+  <% if user_signed_in? %>
+    Logged in as <%= current_user.email %> | 
+    <%= button_to 'Logout', destroy_user_session_path, method: :delete %>
+
+  <% else %>
+    <%= link_to 'Sign Up', new_user_registration_path %> | 
+    <%= link_to 'Login', new_user_session_path %>
+  <% end %>
+
+  <!-- Render current page content -->
+  <%= yield %>
+</body>
+</html>

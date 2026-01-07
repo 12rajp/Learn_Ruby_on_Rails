@@ -1,0 +1,17 @@
+<h2>Enroll Student in Course</h2>
+
+<%= form_with model: Enrollment.new do |f| %>
+
+  <div>
+    <%= f.label :student_id, "Select Student" %>
+    <%= f.collection_select :student_id, Student.all, :id, :name %>
+  </div>
+
+  <div>
+    <%= f.label :course_id, "Select Course" %>
+    <%= f.collection_select :course_id, Course.all, :id, :name %>
+  </div>
+
+  <%= f.submit "Enroll" %>
+
+<% end %>

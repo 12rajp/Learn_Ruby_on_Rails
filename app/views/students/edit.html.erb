@@ -1,0 +1,17 @@
+<h3>Update a Student</h3>
+
+<%= form_with model: @student do |f| %>
+  <div>
+    <%= f.label :name %>
+    <%= f.text_field :name, placeholder: "Enter your name" %>
+  </div>
+
+  <div>
+    <%= f.label :age %>
+    <%= f.number_field :age, placeholder: "Enter your age" %>
+  </div>
+
+  <div>
+    <%= f.submit "Update Student" %>
+  </div>
+<% end %>
